@@ -1,0 +1,34 @@
+import discord
+import random
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+Botswana = commands.Bot(command_prefix="/",intents=intents)
+
+@Botswana.event
+async def on_ready():
+    print(f"Bot conectado como {Botswana.user}")
+
+@Botswana.command()
+async def hola(ctx):
+    await ctx.send("¡Hola! ¿Con que quieres molestarme el dia de hoy?")
+
+@Botswana.command()
+async def adios(ctx):
+    await ctx.send("¡Hasta que porfin te vas!")
+
+#iniciar el bot
+Botswana.run("TU_TOKEN_AQUI")
+
+@Botswana.command()
+async def botswana(ctx):
+    await ctx.send("Botswana es un pais de africa es el Edén de Parques Naturales que ofrece vastas extensiones de naturaleza virgen que cubren una variedad de ecosistemas únicos que junto con los prolíficos encuentros con la fauna salvaje hacen de este país una joya para todos los viajeros que quieran vivir emociones intensas.")
+
+def flip_coin():
+    flip = random.randint(0, 2)
+    if flip == 0:
+        return "cara ganaste"
+    else:
+        return "sello perdiste"
